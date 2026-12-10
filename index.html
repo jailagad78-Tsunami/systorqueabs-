@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QryptCompass v0.1 — Systorque Labs</title>
+  <meta
+    name="description"
+    content="QryptCompass by Systorque Labs: read-only post-quantum cryptographic discovery, CBOM generation, and readiness assessment aligned with NIST FIPS 203, 204, and 205."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#0B0C0E',
+            panel: '#101215',
+            borderline: '#222428',
+            ink: '#F3F4F6',
+            muted: '#A1A7B3',
+            dim: '#8B919D',
+            accent: '#D98718',
+            'accent-hover': '#E59528',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      background-color: #0B0C0E;
+      color: #F3F4F6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: #222428;
+      color: #F3F4F6;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-ink font-sans flex flex-col">
+  <div class="w-full max-w-[960px] mx-auto px-6 flex-1 flex flex-col">
+    <!-- Section 1: Header -->
+    <header class="py-7 border-b border-borderline flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <a
+        href="https://systorquelabs.in"
+        class="font-mono text-xs tracking-[0.14em] uppercase text-ink hover:text-muted transition-colors w-fit"
+      >
+        SYSTORQUE LABS
+      </a>
+
+      <div
+        class="inline-flex items-center gap-2.5 px-3 py-1.5 border border-borderline bg-panel font-mono text-xs text-muted w-fit"
+        role="status"
+        aria-label="Product status: QryptCompass v0.1 — In Development"
+      >
+        <span class="w-1.5 h-1.5 bg-accent inline-block shrink-0" aria-hidden="true"></span>
+        <span>QryptCompass <span class="text-ink">v0.1</span> — In Development</span>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Section 2: Hero Section -->
+      <section class="py-16 sm:py-24 border-b border-borderline" aria-labelledby="hero-title">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-dim mb-4">
+            Product Specification / Early Access
+          </p>
+
+          <h1
+            id="hero-title"
+            class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink mb-5"
+          >
+            QryptCompass
+          </h1>
+
+          <p class="text-lg sm:text-xl text-ink/90 leading-snug font-normal mb-6">
+            Post-quantum cryptographic discovery and readiness assessment for engineering teams. Built by Systorque Labs.
+          </p>
+
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-10">
+            <span class="font-mono text-xs text-ink">v0.1</span> is currently in active development. It is designed as a strictly read-only analysis platform providing visibility across source repositories, X.509 certificates, TLS handshakes, and cloud KMS metadata to produce Cryptographic Bills of Materials (CBOMs) and readiness assessments aligned with <span class="font-mono text-xs text-ink">FIPS 203</span>, <span class="font-mono text-xs text-ink">FIPS 204</span>, and <span class="font-mono text-xs text-ink">FIPS 205</span>. Scope is limited to discovery and risk assessment—no automated code migration or key rotation is performed.
+          </p>
+
+          <!-- Pilot Inquiry Bar -->
+          <form id="pilot-form" class="w-full max-w-xl" novalidate>
+            <label for="pilot-email" class="block font-mono text-xs uppercase tracking-[0.08em] text-dim mb-2.5">
+              Pilot Inquiry (Read-Only v0.1 Evaluation)
+            </label>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="pilot-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="name@company.com"
+                aria-describedby="pilot-feedback"
+                class="flex-1 bg-panel border border-borderline px-3.5 py-2.5 text-sm text-ink placeholder:text-dim focus:outline-none focus:border-ink transition-colors"
+              />
+              <button
+                type="submit"
+                class="bg-accent hover:bg-accent-hover text-surface font-medium text-sm px-5 py-2.5 whitespace-nowrap transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface cursor-pointer"
+              >
+                Request Pilot Access
+              </button>
+            </div>
+
+            <div
+              id="pilot-feedback"
+              class="mt-3 min-h-[1.25rem] text-xs font-mono"
+              aria-live="polite"
+            >
+              <noscript>
+                <span class="text-muted">
+                  Send pilot inquiries directly to
+                  <a href="mailto:contact@systorquelabs.in?subject=QryptCompass%20v0.1%20Pilot%20Access" class="text-ink underline underline-offset-4">
+                    contact@systorquelabs.in
+                  </a>.
+                </span>
+              </noscript>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section 3: v0.1 Scope (2x2 Bordered Grid, Text-Only) -->
+      <section class="py-16 sm:py-20" aria-labelledby="scope-heading">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-8">
+          <h2 id="scope-heading" class="font-mono text-xs uppercase tracking-[0.12em] text-dim">
+            v0.1 Scope &amp; Architecture Boundaries
+          </h2>
+          <span class="font-mono text-xs text-dim">
+            Mode: Read-Only Inspection
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-borderline">
+          <article class="p-7 sm:p-8 border-r border-b border-borderline bg-surface">
+            <h3 class="font-mono text-xs uppercase tracking-[0.08em] text-ink mb-3">
+              01 / Code &amp; Dependencies
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              AST-based static detection of cryptographic primitives and libraries across repositories without regex noise.
+            </p>
+          </article>
+
+          <article class="p-7 sm:p-8 border-r border-b border-borderline bg-surface">
+            <h3 class="font-mono text-xs uppercase tracking-[0.08em] text-ink mb-3">
+              02 / Certificates &amp; TLS
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              X.509 chain inspection and active TLS 1.2/1.3 probing for classical and hybrid post-quantum key exchange.
+            </p>
+          </article>
+
+          <article class="p-7 sm:p-8 border-r border-b border-borderline bg-surface">
+            <h3 class="font-mono text-xs uppercase tracking-[0.08em] text-ink mb-3">
+              03 / NIST PQC Taxonomy
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Deterministic classification against <span class="font-mono text-xs text-ink">FIPS 203</span> (ML-KEM), <span class="font-mono text-xs text-ink">FIPS 204</span> (ML-DSA), and <span class="font-mono text-xs text-ink">FIPS 205</span> (SLH-DSA).
+            </p>
+          </article>
+
+          <article class="p-7 sm:p-8 border-r border-b border-borderline bg-surface">
+            <h3 class="font-mono text-xs uppercase tracking-[0.08em] text-ink mb-3">
+              04 / CBOM &amp; Risk Register
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Evidence-backed Cryptographic Bills of Materials and prioritized Harvest-Now-Decrypt-Later (HNDL) risk scoring.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Section 4: Footer -->
+    <footer class="py-8 border-t border-borderline flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-dim">
+      <p>© 2026 Systorque Labs. Project under active development.</p>
+
+      <nav aria-label="Systorque Labs links" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono">
+        <a
+          href="https://systorquelabs.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-muted hover:text-ink transition-colors"
+        >
+          systorquelabs.in
+        </a>
+        <a
+          href="https://systorquelabs.co.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-muted hover:text-ink transition-colors"
+        >
+          systorquelabs.co.in
+        </a>
+        <a
+          href="mailto:contact@systorquelabs.in"
+          class="text-muted hover:text-ink transition-colors"
+        >
+          contact@systorquelabs.in
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('pilot-form');
+      var emailInput = document.getElementById('pilot-email');
+      var feedback = document.getElementById('pilot-feedback');
+
+      if (!form || !emailInput || !feedback) return;
+
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function renderMessage(isError, htmlContent) {
+        feedback.className = 'mt-3 min-h-[1.25rem] text-xs font-mono ' + (isError ? 'text-accent' : 'text-muted');
+        feedback.innerHTML = htmlContent;
+      }
+
+      emailInput.addEventListener('input', function () {
+        if (emailInput.getAttribute('aria-invalid') === 'true') {
+          emailInput.removeAttribute('aria-invalid');
+          emailInput.classList.remove('border-accent');
+          feedback.textContent = '';
+        }
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var value = emailInput.value.trim();
+
+        if (!value || !emailPattern.test(value)) {
+          emailInput.setAttribute('aria-invalid', 'true');
+          emailInput.classList.add('border-accent');
+          renderMessage(true, 'Enter a valid work or engineering email address.');
+          emailInput.focus();
+          return;
+        }
+
+        emailInput.removeAttribute('aria-invalid');
+        emailInput.classList.remove('border-accent');
+
+        var mailtoHref =
+          'mailto:contact@systorquelabs.in?subject=' +
+          encodeURIComponent('QryptCompass v0.1 Pilot Access Request') +
+          '&body=' +
+          encodeURIComponent('Requesting early evaluation details for QryptCompass v0.1.\n\nContact email: ' + value);
+
+        feedback.className = 'mt-3 p-3.5 border border-borderline bg-panel text-xs font-mono text-muted leading-relaxed';
+        feedback.innerHTML = '';
+
+        var statusLine = document.createElement('span');
+        statusLine.className = 'text-ink block mb-1';
+        statusLine.textContent = 'Request prepared for ' + value + '.';
+
+        var detailLine = document.createElement('span');
+        detailLine.textContent = 'No automated intake server is attached during v0.1 development. ';
+
+        var mailLink = document.createElement('a');
+        mailLink.href = mailtoHref;
+        mailLink.className = 'text-ink underline underline-offset-4 hover:text-accent transition-colors';
+        mailLink.textContent = 'Send via contact@systorquelabs.in';
+
+        feedback.appendChild(statusLine);
+        feedback.appendChild(detailLine);
+        feedback.appendChild(mailLink);
+
+        emailInput.value = '';
+      });
+    })();
+  </script>
+</body>
+</html>
