@@ -57,12 +57,19 @@
 <body class="min-h-screen bg-surface text-ink font-sans flex flex-col">
   <div class="w-full max-w-[960px] mx-auto px-6 flex-1 flex flex-col">
     <!-- Section 1: Header -->
-    <header class="py-7 border-b border-borderline flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <header class="py-7 border-b border-borderline bg-surface flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <a
         href="https://systorquelabs.in"
-        class="font-mono text-xs tracking-[0.14em] uppercase text-ink hover:text-muted transition-colors w-fit"
+        class="inline-flex items-center w-fit focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface"
+        aria-label="Systorque Labs (System Torque)"
       >
-        SYSTORQUE LABS
+        <img
+          src="./assets/systorque-labs-logo.png"
+          alt="Systorque Labs — System Torque"
+          width="1024"
+          height="341"
+          class="h-10 sm:h-11 w-auto block mix-blend-lighten"
+        />
       </a>
 
       <div
@@ -91,7 +98,7 @@
           </h1>
 
           <p class="text-lg sm:text-xl text-ink/90 leading-snug font-normal mb-6">
-            Post-quantum cryptographic discovery and readiness assessment for engineering teams. Built by Systorque Labs.
+            Post-quantum cryptographic discovery and readiness assessment for engineering teams. Built by Systorque Labs (System Torque).
           </p>
 
           <p class="text-sm sm:text-base text-muted leading-relaxed mb-10">
@@ -100,6 +107,14 @@
 
           <!-- Pilot Inquiry Bar -->
           <form id="pilot-form" class="w-full max-w-xl" novalidate>
+            <input
+              type="checkbox"
+              name="botcheck"
+              style="display:none;"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
             <label for="pilot-email" class="block font-mono text-xs uppercase tracking-[0.08em] text-dim mb-2.5">
               Pilot Inquiry (Read-Only v0.1 Evaluation)
             </label>
@@ -116,8 +131,9 @@
                 class="flex-1 bg-panel border border-borderline px-3.5 py-2.5 text-sm text-ink placeholder:text-dim focus:outline-none focus:border-ink transition-colors"
               />
               <button
+                id="pilot-submit"
                 type="submit"
-                class="bg-accent hover:bg-accent-hover text-surface font-medium text-sm px-5 py-2.5 whitespace-nowrap transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface cursor-pointer"
+                class="bg-accent hover:bg-accent-hover text-surface font-medium text-sm px-5 py-2.5 whitespace-nowrap transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 Request Pilot Access
               </button>
@@ -194,7 +210,7 @@
 
     <!-- Section 4: Footer -->
     <footer class="py-8 border-t border-borderline flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-dim">
-      <p>© 2026 Systorque Labs. Project under active development.</p>
+      <p>© 2026 Systorque Labs (System Torque). Project under active development.</p>
 
       <nav aria-label="Systorque Labs links" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono">
         <a
@@ -227,15 +243,68 @@
     (function () {
       var form = document.getElementById('pilot-form');
       var emailInput = document.getElementById('pilot-email');
+      var submitButton = document.getElementById('pilot-submit');
       var feedback = document.getElementById('pilot-feedback');
+      var botcheckInput = form ? form.querySelector('input[name="botcheck"]') : null;
 
-      if (!form || !emailInput || !feedback) return;
+      if (!form || !emailInput || !submitButton || !feedback) return;
 
       var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      var defaultButtonLabel = 'Request Pilot Access';
 
-      function renderMessage(isError, htmlContent) {
-        feedback.className = 'mt-3 min-h-[1.25rem] text-xs font-mono ' + (isError ? 'text-accent' : 'text-muted');
-        feedback.innerHTML = htmlContent;
+      function setInlineError(message) {
+        feedback.className = 'mt-3 min-h-[1.25rem] text-xs font-mono text-accent';
+        feedback.textContent = message;
+      }
+
+      function setConfirmation(email) {
+        feedback.className = 'mt-3 p-3.5 border border-borderline bg-panel text-xs font-mono text-muted leading-relaxed';
+        feedback.innerHTML = '';
+
+        var statusLine = document.createElement('span');
+        statusLine.className = 'text-ink block mb-1';
+        statusLine.textContent = 'Pilot inquiry recorded for ' + email + '.';
+
+        var detailLine = document.createElement('span');
+        detailLine.textContent = 'Systorque Labs will follow up with QryptCompass v0.1 evaluation access details.';
+
+        feedback.appendChild(statusLine);
+        feedback.appendChild(detailLine);
+      }
+
+      function setFailureFallback(email) {
+        var mailtoHref =
+          'mailto:contact@systorquelabs.in?subject=' +
+          encodeURIComponent('QryptCompass v0.1 — Pilot Inquiry') +
+          '&body=' +
+          encodeURIComponent('Requesting early evaluation details for QryptCompass v0.1.\n\nContact email: ' + email);
+
+        feedback.className = 'mt-3 p-3.5 border border-borderline bg-panel text-xs font-mono text-muted leading-relaxed';
+        feedback.innerHTML = '';
+
+        var statusLine = document.createElement('span');
+        statusLine.className = 'text-accent block mb-1';
+        statusLine.textContent = 'Submission failed. Please use the direct fallback below.';
+
+        var detailText = document.createTextNode('Send your inquiry directly to ');
+
+        var mailLink = document.createElement('a');
+        mailLink.href = mailtoHref;
+        mailLink.className = 'text-ink underline underline-offset-4 hover:text-accent transition-colors';
+        mailLink.textContent = 'contact@systorquelabs.in';
+
+        var suffixText = document.createTextNode('.');
+
+        feedback.appendChild(statusLine);
+        feedback.appendChild(detailText);
+        feedback.appendChild(mailLink);
+        feedback.appendChild(suffixText);
+      }
+
+      function setSubmittingState(isSubmitting) {
+        submitButton.disabled = isSubmitting;
+        submitButton.textContent = isSubmitting ? 'Submitting...' : defaultButtonLabel;
+        emailInput.readOnly = isSubmitting;
       }
 
       emailInput.addEventListener('input', function () {
@@ -246,47 +315,77 @@
         }
       });
 
-      form.addEventListener('submit', function (event) {
+      form.addEventListener('submit', async function (event) {
         event.preventDefault();
+
+        if (submitButton.disabled) return;
+
         var value = emailInput.value.trim();
 
         if (!value || !emailPattern.test(value)) {
           emailInput.setAttribute('aria-invalid', 'true');
           emailInput.classList.add('border-accent');
-          renderMessage(true, 'Enter a valid work or engineering email address.');
+          setInlineError('Enter a valid work or engineering email address.');
           emailInput.focus();
+          return;
+        }
+
+        if (botcheckInput && botcheckInput.checked) {
+          form.reset();
+          setConfirmation(value);
           return;
         }
 
         emailInput.removeAttribute('aria-invalid');
         emailInput.classList.remove('border-accent');
+        feedback.className = 'mt-3 min-h-[1.25rem] text-xs font-mono text-muted';
+        feedback.textContent = '';
 
-        var mailtoHref =
-          'mailto:contact@systorquelabs.in?subject=' +
-          encodeURIComponent('QryptCompass v0.1 Pilot Access Request') +
-          '&body=' +
-          encodeURIComponent('Requesting early evaluation details for QryptCompass v0.1.\n\nContact email: ' + value);
+        setSubmittingState(true);
 
-        feedback.className = 'mt-3 p-3.5 border border-borderline bg-panel text-xs font-mono text-muted leading-relaxed';
-        feedback.innerHTML = '';
+        var accessKeys = [
+          '5290a629-9559-421b-ae2e-adeeb69539e9',
+          '585bcb21-0f82-4c04-9cc2-72a3fc08bf42'
+        ];
 
-        var statusLine = document.createElement('span');
-        statusLine.className = 'text-ink block mb-1';
-        statusLine.textContent = 'Request prepared for ' + value + '.';
+        try {
+          var results = await Promise.allSettled(
+            accessKeys.map(async function (key) {
+              var response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                  access_key: key,
+                  subject: 'QryptCompass v0.1 — Pilot Inquiry',
+                  from_name: 'QryptCompass Landing Page',
+                  email: value,
+                  botcheck: false
+                })
+              });
 
-        var detailLine = document.createElement('span');
-        detailLine.textContent = 'No automated intake server is attached during v0.1 development. ';
+              var data = await response.json();
+              return Boolean(response.ok && data && data.success === true);
+            })
+          );
 
-        var mailLink = document.createElement('a');
-        mailLink.href = mailtoHref;
-        mailLink.className = 'text-ink underline underline-offset-4 hover:text-accent transition-colors';
-        mailLink.textContent = 'Send via contact@systorquelabs.in';
+          var allSucceeded = results.every(function (result) {
+            return result.status === 'fulfilled' && result.value === true;
+          });
 
-        feedback.appendChild(statusLine);
-        feedback.appendChild(detailLine);
-        feedback.appendChild(mailLink);
-
-        emailInput.value = '';
+          if (allSucceeded) {
+            form.reset();
+            setConfirmation(value);
+          } else {
+            setFailureFallback(value);
+          }
+        } catch (error) {
+          setFailureFallback(value);
+        } finally {
+          setSubmittingState(false);
+        }
       });
     })();
   </script>
